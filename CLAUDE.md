@@ -39,6 +39,16 @@ A API vai interagir com a `user-api` (porta 8080) e a `product-api` (porta 8081)
 
 springdoc-openapi (`springdoc-openapi-starter-webmvc-ui`) está configurado. Com a aplicação no ar: UI em `/swagger-ui.html`, especificação em `/v3/api-docs`. Endpoints usam `@Tag`/`@Operation`/`@ApiResponse` no controller e `@Schema` nos DTOs.
 
+## Logs
+
+Todo endpoint (controller), método de service e método importante do sistema (regra de negócio, integração com outra API, tratamento de erro) deve ter log. Siga o padrão da `product-api`:
+
+- Use `@Slf4j` (Lombok) e parâmetros com `{}`, sem concatenar strings.
+- Controller: `log.info` na entrada, com o método HTTP e o caminho (ex.: `log.info("GET /shopping/{} - busca por id", id)`).
+- Service: `log.info` para operações que alteram dados e `log.debug` para consultas.
+- Erros: `log.warn` para erros esperados (4xx) e `log.error`, com a exceção, para falhas inesperadas.
+- Não registre dados pessoais ou sensíveis (ex.: `userIdentifier`, senhas, o DTO inteiro) e sanitize textos recebidos do cliente antes de registrá-los.
+
 ## Fluxo para novas funcionalidades
 
 Ao adicionar ou alterar um endpoint ou regra de negócio:
