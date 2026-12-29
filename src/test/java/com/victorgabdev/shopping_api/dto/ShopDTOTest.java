@@ -19,7 +19,6 @@ class ShopDTOTest {
         item.setPrice(new BigDecimal("2499.90"));
 
         Shop shop = new Shop();
-        shop.setId(1L);
         shop.setUserIdentifier("user-1");
         shop.setDate(LocalDateTime.of(2026, 12, 29, 17, 30));
         shop.setTotal(new BigDecimal("2499.90"));
