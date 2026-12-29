@@ -20,14 +20,24 @@ No linter is configured.
 
 ## Architecture
 
-Layered Controller → Service → Repository, para as compras. Por enquanto existe somente a estrutura, sem endpoints.
+Layered Controller → Service → Repository, para as compras.
 
 A API vai interagir com a `user-api` (porta 8080) e a `product-api` (porta 8081), mas a integração ainda não foi feita.
 
 - `config/OpenApiConfig` — metadados do Swagger/OpenAPI (springdoc).
-- `dto/` — `ErrorResponse` e `PageResponse`.
-- `exception/GlobalExceptionHandler` — respostas de erro padronizadas.
-- `controller/`, `service/`, `repository/`, `model/` — vazios; siga o padrão da `product-api`.
+- `controller/ShopController` — endpoints em `/shopping`:
+  - `GET /shopping` — todas as compras.
+  - `GET /shopping/{id}` — compra por id (404 se não existir).
+  - `GET /shopping/user/{userIdentifier}` — compras de um usuário.
+  - `GET /shopping/date?date=AAAA-MM-DD` — compras de um dia.
+  - `GET /shopping/product/{productIdentifier}` — compras com um produto.
+  - `POST /shopping` — cadastra uma compra (201).
+- `service/ShopService` — regras de negócio; o total (soma dos itens) e a data são definidos no servidor.
+- `repository/ShopRepository` — consultas de compras.
+- `model/` — `Shop` (entidade) e `Item` (`@Embeddable`, mapeado como `@ElementCollection` com fetch `EAGER`).
+- `dto/` — `ShopDTO` (`id`, `date` e `total` somente leitura), `ItemDTO`, `ErrorResponse` e `PageResponse`.
+- `exception/` — `GlobalExceptionHandler` (respostas de erro padronizadas) e `ShopNotFoundException`.
+- Para novas classes, siga o padrão da `product-api`.
 
 ## Notes
 

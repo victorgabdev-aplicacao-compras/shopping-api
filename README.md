@@ -1,6 +1,6 @@
 # Shopping API
 
-API REST responsável pelas compras da aplicação de compras. Por enquanto contém somente a estrutura do projeto, sem endpoints.
+API REST responsável pelas compras da aplicação de compras: cadastro e consulta de compras e seus itens.
 
 ## Tecnologias
 
@@ -43,6 +43,32 @@ A conexão pode ser alterada por variáveis de ambiente:
 No Windows PowerShell, use `.\mvnw.cmd` no lugar de `./mvnw`.
 
 A API fica disponível em `http://localhost:8082`.
+
+## Endpoints
+
+| Método | Caminho | Descrição | Status |
+|---|---|---|---|
+| `GET` | `/shopping` | Lista todas as compras | 200 |
+| `GET` | `/shopping/{id}` | Busca uma compra pelo id | 200, 400, 404 |
+| `GET` | `/shopping/user/{userIdentifier}` | Compras de um usuário | 200 |
+| `GET` | `/shopping/date?date=AAAA-MM-DD` | Compras feitas em um dia | 200, 400 |
+| `GET` | `/shopping/product/{productIdentifier}` | Compras que contêm um produto | 200 |
+| `POST` | `/shopping` | Cadastra uma compra | 201, 400 |
+
+Exemplo de cadastro:
+
+```json
+{
+  "userIdentifier": "user-1",
+  "items": [
+    { "productIdentifier": "TV-001", "price": 2499.90 }
+  ]
+}
+```
+
+Os campos `id`, `date` e `total` são somente leitura: o servidor gera o id, grava a data atual e calcula o total somando os preços dos itens.
+
+A integração com a `user-api` e a `product-api` ainda não foi feita: usuário, produto e preço são aceitos como enviados.
 
 ## Documentação da API
 
