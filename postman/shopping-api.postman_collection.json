@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "Shopping API",
+    "description": "Endpoints da shopping-api. Execute primeiro \"Cadastrar compra\": ela preenche as variáveis compraId e data usadas nas consultas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8082" },
+    { "key": "compraId", "value": "1" },
+    { "key": "userIdentifier", "value": "user-1" },
+    { "key": "productIdentifier", "value": "TV-001" },
+    { "key": "data", "value": "2026-12-29" }
+  ],
+  "item": [
+    {
+      "name": "Cadastrar compra",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    const compra = pm.response.json();",
+              "    pm.collectionVariables.set('compraId', compra.id);",
+              "    pm.collectionVariables.set('data', compra.date.substring(0, 10));",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userIdentifier\": \"{{userIdentifier}}\",\n  \"items\": [\n    { \"productIdentifier\": \"{{productIdentifier}}\", \"price\": 2499.90 }\n  ]\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/shopping", "host": ["{{baseUrl}}"], "path": ["shopping"] }
+      }
+    },
+    {
+      "name": "Listar compras",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/shopping", "host": ["{{baseUrl}}"], "path": ["shopping"] }
+      }
+    },
+    {
+      "name": "Buscar compra por id",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/shopping/{{compraId}}", "host": ["{{baseUrl}}"], "path": ["shopping", "{{compraId}}"] }
+      }
+    },
+    {
+      "name": "Listar compras de um usuário",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/shopping/user/{{userIdentifier}}", "host": ["{{baseUrl}}"], "path": ["shopping", "user", "{{userIdentifier}}"] }
+      }
+    },
+    {
+      "name": "Listar compras de uma data",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/shopping/date?date={{data}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["shopping", "date"],
+          "query": [{ "key": "date", "value": "{{data}}" }]
+        }
+      }
+    },
+    {
+      "name": "Listar compras com um produto",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/shopping/product/{{productIdentifier}}", "host": ["{{baseUrl}}"], "path": ["shopping", "product", "{{productIdentifier}}"] }
+      }
+    }
+  ]
+}

@@ -75,6 +75,16 @@ A integração com a `user-api` e a `product-api` ainda não foi feita: usuário
 - Swagger UI: <http://localhost:8082/swagger-ui.html>
 - Especificação OpenAPI: <http://localhost:8082/v3/api-docs>
 
+## Coleção do Postman
+
+O arquivo [`postman/shopping-api.postman_collection.json`](postman/shopping-api.postman_collection.json) contém todos os endpoints atuais da API.
+
+1. Suba a aplicação.
+2. No Postman, clique em **Import** e selecione o arquivo.
+3. Execute primeiro **Cadastrar compra**: ela preenche as variáveis `compraId` e `data` usadas nas consultas.
+
+A URL padrão (`http://localhost:8082`) pode ser alterada na variável `baseUrl` da coleção.
+
 ## Testes
 
 ```bash
