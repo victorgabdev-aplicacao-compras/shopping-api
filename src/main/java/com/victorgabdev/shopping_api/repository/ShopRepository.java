@@ -14,4 +14,8 @@ public interface ShopRepository extends JpaRepository<Shop, Long> {
     List<Shop> findAllByTotalGreaterThan(BigDecimal total);
 
     List<Shop> findAllByDateGreaterThanEqual(LocalDateTime date);
+
+    List<Shop> findAllByDateGreaterThanEqualAndDateLessThan(LocalDateTime start, LocalDateTime end);
+
+    List<Shop> findDistinctByItemsProductIdentifier(String productIdentifier);
 }
