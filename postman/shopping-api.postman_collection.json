@@ -79,6 +79,30 @@
         "method": "GET",
         "url": { "raw": "{{baseUrl}}/shopping/product/{{productIdentifier}}", "host": ["{{baseUrl}}"], "path": ["shopping", "product", "{{productIdentifier}}"] }
       }
+    },
+    {
+      "name": "Buscar compras por filtros",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/shopping/search?dataInicio={{data}}&dataFim={{data}}&valorMinimo=100.00",
+          "host": ["{{baseUrl}}"],
+          "path": ["shopping", "search"],
+          "query": [{"key": "dataInicio", "value": "{{data}}"}, {"key": "dataFim", "value": "{{data}}"}, {"key": "valorMinimo", "value": "100.00"}]
+        }
+      }
+    },
+    {
+      "name": "Relatório de compras",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/shopping/report?dataInicio={{data}}&dataFim={{data}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["shopping", "report"],
+          "query": [{"key": "dataInicio", "value": "{{data}}"}, {"key": "dataFim", "value": "{{data}}"}]
+        }
+      }
     }
   ]
 }
