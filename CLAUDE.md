@@ -32,11 +32,14 @@ A API vai interagir com a `user-api` (porta 8080) e a `product-api` (porta 8081)
   - `GET /shopping/date?date=AAAA-MM-DD` — compras de um dia.
   - `GET /shopping/product/{productIdentifier}` — compras com um produto.
   - `POST /shopping` — cadastra uma compra (201).
+- `controller/ReportController` e `service/ReportService`:
+  - `GET /shopping/search?dataInicio=&dataFim=&valorMinimo=` — busca com filtros opcionais.
+  - `GET /shopping/report?dataInicio=&dataFim=` — quantidade, soma e média do período.
 - `service/ShopService` — regras de negócio; o total (soma dos itens) e a data são definidos no servidor.
-- `repository/ShopRepository` — consultas de compras.
+- `repository/ShopRepository` — consultas de compras; estende `ReportRepository`, implementada em `ReportRepositoryImpl`.
 - `model/` — `Shop` (entidade) e `Item` (`@Embeddable`, mapeado como `@ElementCollection` com fetch `EAGER`).
-- `dto/` — `ShopDTO` (`id`, `date` e `total` somente leitura), `ItemDTO`, `ErrorResponse` e `PageResponse`.
-- `exception/` — `GlobalExceptionHandler` (respostas de erro padronizadas) e `ShopNotFoundException`.
+- `dto/` — `ShopDTO` (`id`, `date` e `total` somente leitura), `ItemDTO`, `ErrorResponse`, `PageResponse` e `ShopReportDTO`.
+- `exception/` — `GlobalExceptionHandler` (respostas de erro padronizadas), `ShopNotFoundException` e `InvalidPeriodException`.
 - Para novas classes, siga o padrão da `product-api`.
 
 ## Notes

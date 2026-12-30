@@ -53,6 +53,8 @@ A API fica disponível em `http://localhost:8082`.
 | `GET` | `/shopping/user/{userIdentifier}` | Compras de um usuário | 200 |
 | `GET` | `/shopping/date?date=AAAA-MM-DD` | Compras feitas em um dia | 200, 400 |
 | `GET` | `/shopping/product/{productIdentifier}` | Compras que contêm um produto | 200 |
+| `GET` | `/shopping/search?dataInicio=&dataFim=&valorMinimo=` | Busca por período e valor mínimo (filtros opcionais) | 200, 400 |
+| `GET` | `/shopping/report?dataInicio=&dataFim=` | Quantidade, soma e média das compras do período | 200, 400 |
 | `POST` | `/shopping` | Cadastra uma compra | 201, 400 |
 
 Exemplo de cadastro:
